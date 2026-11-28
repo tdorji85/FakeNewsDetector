@@ -2,9 +2,9 @@ import { NavLink } from "react-router-dom";
 
 export function Brand() {
   return (
-    <NavLink className="brand" to="/" aria-label="Verity home">
-      <span className="brand-mark">V</span>
-      <span>verity</span>
+    <NavLink className="brand" to="/" aria-label="FakeNewsDetector home">
+      <span className="brand-mark">F</span>
+      <span>FakeNewsDetector</span>
     </NavLink>
   );
 }
@@ -28,7 +28,7 @@ export default function Layout({ children, footerNote, action }) {
       <footer className="site-footer shell">
         <Brand />
         <p>{footerNote}</p>
-        <p>© 2026 Verity</p>
+        <p>© 2026 FakeNewsDetector</p>
       </footer>
     </>
   );

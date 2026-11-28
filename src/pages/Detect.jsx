@@ -52,7 +52,7 @@ export default function Detect() {
           <div className="panel-heading">
             <p className="section-kicker">Detection workspace</p>
             <h1 id="detector-title">Check a story.</h1>
-            <p>Paste a headline or a short article. Verity will return a clear, explainable reading.</p>
+            <p>Paste a headline or a short article. FakeNewsDetector will return a clear, explainable reading.</p>
           </div>
           <form className="detector-form" onSubmit={handleSubmit} noValidate>
             <div className="field">
@@ -71,7 +71,7 @@ export default function Detect() {
             </div>
             <div className="form-footer">
               <button className="button button-accent" type="submit" disabled={loading}>
-                Analyze story <span aria-hidden="true">→</span>
+                Analyze the news<span aria-hidden="true">→</span>
               </button>
               <p className="form-status" role="status" aria-live="polite">
                 {status}

@@ -2,9 +2,9 @@ import { Link } from "react-router-dom";
 import Layout from "../components/Layout.jsx";
 
 const steps = [
-  ["01", "What is being claimed?", "Separate the central claim from the emotional framing around it."],
-  ["02", "What supports it?", "Look for source quality, evidence, and language that signals certainty."],
-  ["03", "How confident should you be?", "Get a readable result with the reasons behind it, not just a label."],
+  ["01", "Paste the news", "Paste the news text inside the text box."],
+  ["02", "Click Analyze the news button", "The model reads the text and checks it."],
+  ["03", "See the result", "The result, whether the news is fake or truth, is shown on the right side of the text box."],
 ];
 
 export default function Home() {
@@ -22,7 +22,7 @@ export default function Home() {
           <p className="eyebrow">A second look for the stories you share</p>
           <h1>Read past the headline.</h1>
           <p className="hero-lede">
-            Verity helps you pause, inspect, and understand whether a news story deserves your trust.
+            FakeNewsDetector helps you pause, inspect, and understand whether a news story deserves your trust.
           </p>
           <div className="hero-actions">
             <Link className="button button-accent" to="/detect">
@@ -41,7 +41,7 @@ export default function Home() {
           <div className="paper-card paper-front">
             <div className="paper-top">
               <span className="source-dot"></span>
-              <span>VERITY REVIEW</span>
+              <span>FAKENEWSDETECTOR REVIEW</span>
               <span>2026</span>
             </div>
             <p className="claim">“A claim should survive more than one quick read.”</p>
@@ -65,14 +65,14 @@ export default function Home() {
         <p className="section-kicker">The problem is not a lack of information.</p>
         <h2>It is knowing what to do with it.</h2>
         <p className="statement-copy">
-          False stories often look polished, urgent, and familiar. Verity gives you a simple place to test the language, the source, and the signals behind a claim.
+          False stories often look polished, urgent, and familiar. FakeNewsDetector gives you a simple place to test the language, the source, and the signals behind a claim.
         </p>
       </section>
 
       <section className="process shell" id="how-it-works">
         <div className="process-intro">
-          <p className="section-kicker">A clearer path</p>
-          <h2>Three questions before you share.</h2>
+          <p className="section-kicker">How it works</p>
+          <h2>Three simple steps.</h2>
         </div>
         <ol className="process-list">
           {steps.map(([number, title, copy]) => (
