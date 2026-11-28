@@ -29,11 +29,8 @@ def load_csv(path):
     return texts, labels, datasets
 
 
-def main():
-    train_text, train_labels, _ = load_csv(DATA / "train.csv")
-    test_text, test_labels, test_datasets = load_csv(DATA / "test.csv")
-
-    pipeline = Pipeline(
+def build_pipeline():
+    return Pipeline(
         [
             (
                 "tfidf",
@@ -51,6 +48,13 @@ def main():
             ),
         ]
     )
+
+
+def main():
+    train_text, train_labels, _ = load_csv(DATA / "train.csv")
+    test_text, test_labels, test_datasets = load_csv(DATA / "test.csv")
+
+    pipeline = build_pipeline()
     pipeline.fit(train_text, train_labels)
 
     predicted = pipeline.predict(test_text)
