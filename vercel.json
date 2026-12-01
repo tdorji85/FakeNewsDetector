@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "buildCommand": "npm ci --ignore-scripts && npx vite build && node --input-type=commonjs -e \"const fs=require('node:fs');fs.rmSync('public',{recursive:true,force:true});fs.cpSync('dist','public',{recursive:true})\"",
+  "functions": {
+    "index.py": {
+      "maxDuration": 30,
+      "includeFiles": "ml/**",
+      "excludeFiles": "{ml/data/**,ml/__pycache__/**,ml/learning_curve.*,ml/prepare_splits.py,ml/predict.py,ml/train.py,ml/requirements.txt,node_modules/**,dist/**,public/**,src/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/predict", "destination": "/predict" },
+    { "source": "/api/health", "destination": "/health" },
+    { "source": "/detect", "destination": "/index.html" },
+    { "source": "/detect/", "destination": "/index.html" },
+    { "source": "/", "destination": "/index.html" }
+  ]
+}

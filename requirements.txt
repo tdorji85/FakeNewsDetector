@@ -1,0 +1,6 @@
+# Runtime dependencies for the Vercel Python function.
+# matplotlib and the training/evaluation scripts are intentionally left out;
+# they are only needed locally, not to serve predictions.
+scikit-learn==1.6.1
+flask==3.1.1
+flask-cors==6.0.1

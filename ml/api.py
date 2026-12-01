@@ -7,6 +7,8 @@ import joblib
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
+from explain import word_segments
+
 HERE = Path(__file__).resolve().parent
 MODEL_PATH = HERE / "model.joblib"
 
@@ -66,6 +68,7 @@ def predict():
             "score": score,
             "fake_percent": fake_percent,
             "truth_percent": truth_percent,
+            "words": word_segments(pipeline, text),
             **explain(text, label),
         }
     )
