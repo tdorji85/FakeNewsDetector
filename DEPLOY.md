@@ -2,15 +2,17 @@
 
 The app is deployed as **one Vercel project**:
 
-- The Vite/React site is built and served as static files.
+- The Vite/React site is built into `public/` and served as static files.
 - `ml/api.py` (the Flask API, model and explainer) runs unchanged as a Vercel Python function.
 - `/api/predict` is rewritten to the function's `/predict` route, so the frontend keeps calling the same endpoint.
+- `index.py` also serves the SPA from `public/` as a fallback, so the site works even if Vercel's static routing does not pick up the generated build.
 
 ## Files added for deployment
 
 | File | Purpose |
 | --- | --- |
-| `index.py` | Vercel entrypoint. Imports the existing Flask `app` from `ml/api.py`. |
+| `index.py` | Vercel entrypoint. Imports the existing Flask `app`, aliases `/api/*`, and serves the built SPA from `public/`. |
+| `public/` | Built Vite frontend, committed so the function bundle always has the site files. |
 | `requirements.txt` | Runtime Python dependencies (no `matplotlib`). |
 | `.python-version` | Pins Python 3.12 for the Vercel Python runtime. |
 | `vercel.json` | Flask framework preset, Vite build, SPA rewrites and function bundle settings. |
@@ -28,6 +30,7 @@ Commit these files (Vercel deploys committed files when using Git):
 - `ml/explain.py` (currently untracked, but `ml/api.py` imports it)
 - `ml/model.joblib`
 - `ml/metrics.json`
+- `public/` (the built frontend)
 
 ## Deploy
 
