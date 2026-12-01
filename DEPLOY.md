@@ -16,6 +16,7 @@ The app is deployed as **one Vercel project**:
 | `requirements.txt` | Runtime Python dependencies (no `matplotlib`). |
 | `.python-version` | Pins Python 3.12 for the Vercel Python runtime. |
 | `vercel.json` | Flask framework preset, Vite build, SPA rewrites and function bundle settings. |
+| `vite.deploy.config.js` | Deployment build config that keeps Vite from copying `public/` back into `dist`. |
 
 No existing application code was changed.
 

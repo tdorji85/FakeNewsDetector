@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "flask",
-  "buildCommand": "npm ci --ignore-scripts && npx vite build && node --input-type=commonjs -e \"const fs=require('node:fs');fs.rmSync('public',{recursive:true,force:true});fs.cpSync('dist','public',{recursive:true})\"",
+  "buildCommand": "npm ci --ignore-scripts && npx vite build --config vite.deploy.config.js && node --input-type=commonjs -e \"const fs=require('node:fs');fs.rmSync('public',{recursive:true,force:true});fs.cpSync('dist','public',{recursive:true})\"",
   "functions": {
     "index.py": {
       "maxDuration": 30,

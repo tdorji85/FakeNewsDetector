@@ -44,5 +44,8 @@ def static_or_spa(filename):
     candidate = PUBLIC_DIR / filename
     if candidate.is_file():
         return send_from_directory(PUBLIC_DIR, filename)
-    # Unknown paths are client-side routes handled by React Router.
+    # A missing asset should stay a 404 instead of returning index.html.
+    if filename.startswith("assets/") or "." in Path(filename).name:
+        abort(404)
+    # Unknown extension-less paths are client-side routes handled by React Router.
     return send_from_directory(PUBLIC_DIR, "index.html")

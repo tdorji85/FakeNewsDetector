@@ -101,13 +101,6 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(196, 90
 .signal-list dt { color: var(--muted); }
 .signal-list dd { margin: 0; text-align: right; }
 .result-note { color: var(--muted); }
-.word-highlight { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(28, 25, 21, 0.1); }
-.word-highlight-title { margin: 0 0 10px; color: var(--muted); font-family: "Avenir Next", "Segoe UI", sans-serif; }
-.word-highlight-text { max-height: 220px; overflow-y: auto; margin: 0; white-space: pre-wrap; line-height: 1.9; }
-.word { padding: 1px 4px; border-radius: 6px; color: var(--ink); }
-.word.fake { background: color-mix(in srgb, var(--red) calc(var(--strength) * 100%), transparent); }
-.word.truth { background: color-mix(in srgb, var(--green) calc(var(--strength) * 100%), transparent); }
-.word-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 0; color: var(--muted); font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 13px; }
 .empty-marks { display: grid; gap: 12px; margin-top: 48px; }
 .empty-marks span { height: 12px; border-radius: 999px; background: var(--paper-deep); }
 .empty-marks span:nth-child(2) { width: 74%; }
