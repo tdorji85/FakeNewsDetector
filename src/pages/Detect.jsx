@@ -3,6 +3,38 @@ import { Link } from "react-router-dom";
 import Layout from "../components/Layout.jsx";
 import { analyzeStory } from "../lib/analyzeStory.js";
 
+// Colours each word by how much it pushed the model toward Fake (red) or Truth (green).
+function WordHighlight({ words }) {
+  const strongest = Math.max(...words.map((w) => Math.abs(w.score)), 0) || 1;
+  return (
+    <div className="word-highlight">
+      <p className="word-highlight-title">Word highlighting</p>
+      <p className="word-highlight-text">
+        {words.map((word, index) => {
+          if (!word.score) return <span key={index}>{word.text}</span>;
+          const side = word.score < 0 ? "fake" : "truth";
+          const strength = 0.15 + 0.6 * (Math.abs(word.score) / strongest);
+          return (
+            <mark
+              key={index}
+              className={`word ${side}`}
+              style={{ "--strength": strength }}
+              title={`${side === "fake" ? "Toward Fake" : "Toward Truth"} (${word.score.toFixed(3)})`}
+            >
+              {word.text}
+            </mark>
+          );
+        })}
+      </p>
+      <p className="word-legend">
+        <mark className="word fake" style={{ "--strength": 0.45 }}>toward Fake</mark>
+        <mark className="word truth" style={{ "--strength": 0.45 }}>toward Truth</mark>
+        <span>Darker = stronger. Plain words were unknown or ignored.</span>
+      </p>
+    </div>
+  );
+}
+
 export default function Detect() {
   const storyRef = useRef(null);
   const [story, setStory] = useState("");
@@ -112,6 +144,7 @@ export default function Detect() {
                 <span className="split-bar fake" style={{ width: `${reading.fake_percent}%` }}></span>
                 <span className="split-bar truth" style={{ width: `${reading.truth_percent}%` }}></span>
               </div>
+              {reading.words?.length > 0 && <WordHighlight words={reading.words} />}
               <dl className="signal-list">
                 <div>
                   <dt>Language</dt>
